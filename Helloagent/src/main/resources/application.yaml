@@ -1,0 +1,13 @@
+server:
+  port: 9085
+spring:
+  application:
+    name: Helloagent
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY_AGENT}
+      embedding:
+        model: gpt-5.5
+
+searchpapi:
+  api-key: ${SEARCHAPI_API_KEY}

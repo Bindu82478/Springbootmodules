@@ -1,0 +1,6 @@
+target/
+.metadata/
+.settings/
+.classpath
+.project
+application-local.yaml

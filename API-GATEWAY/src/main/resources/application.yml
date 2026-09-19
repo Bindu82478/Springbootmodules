@@ -1,0 +1,26 @@
+server:
+  port: 8085
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ 
+#eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: mocroservice-1
+              uri: lb://mocroservice-1  #http://localhost:8081
+              predicates:
+                - Path=/products/** 
+            - id: mocroservice-2
+              uri: lb://mocroservice-2
+              predicates:
+                - Path=/orders/**

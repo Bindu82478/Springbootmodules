@@ -1,0 +1,23 @@
+server:
+  port: 9081
+spring:
+  application:
+    name: Interviewagent
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sbt10_ai
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      embedding:
+        model: text-embedding-3-small
+    vectorstore:
+      pgvector: 
+        initialize-schema: true

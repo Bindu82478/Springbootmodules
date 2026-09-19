@@ -1,0 +1,25 @@
+server:
+  port: 9071
+spring:
+  application:
+    name: CQRS
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cqrs_command_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+     database-platform: org.hibernate.dialect.PostgreSQLDialect
+     hibernate:
+       ddl-auto: update
+     show-sql: true

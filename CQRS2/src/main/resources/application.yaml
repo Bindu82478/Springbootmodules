@@ -1,0 +1,29 @@
+server:
+  port: 9081
+spring:
+  application:
+    name: CQRS2
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: query-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.example.demo.entity.Order
+
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cqrs_query_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+     database-platform: org.hibernate.dialect.PostgreSQLDialect
+     hibernate:
+       ddl-auto: update
+     show-sql: true
